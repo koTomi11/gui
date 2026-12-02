@@ -7,11 +7,29 @@ GuiPanel::GuiPanel(int x, int y, int width, int height) : GuiItem(x, y, width, h
 
 	m_r = 200; m_g = 200; m_b = 200;
 	m_flags = PanelFlag_Decorated;
+	m_movable = new GuiMovable(x, y, m_width, 30);
 
 	if ((m_flags & PanelFlag_Decorated) != 0) {
 		m_titleStr = "bazdmeg";
 	}
 
+}
+
+void GuiPanel::update()
+{
+	GuiItem::update();
+
+	m_movable->update();
+	//m_movable->applyDelta();
+
+	if (m_movable->m_state == ItemState_PRESSED)
+	{
+		//m_x += m_movable->m_dX;
+		//m_y += m_movable->m_dY;
+	}
+
+	m_globalX = m_x;
+	m_globalY = m_y;
 }
 
 void GuiPanel::activated()
@@ -39,6 +57,12 @@ void GuiPanel::drawNormal(IRender2d* r)
 		r->setColor(255, 255, 255);
 		r->drawString(30, 22, m_titleStr);
 
+	}
+
+	for (GuiItem* item : m_childs)
+	{
+		item->draw();
+		item->update();
 	}
 
 

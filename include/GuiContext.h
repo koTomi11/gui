@@ -1,8 +1,10 @@
 #pragma once
 
 #include "IWindow.h"
-#include "IRender2d.h"
+
 #include "GuiItem.h"
+
+#include <IRender.h>
 
 class GuiContext
 {

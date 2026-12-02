@@ -1,7 +1,7 @@
 #pragma once
 
 #include <vector>
-#include "IRender2d.h"
+#include "IRender.h"
 
 enum ItemState
 {
@@ -24,15 +24,19 @@ public:
 
 
 	bool m_visible;
-	std::vector<GuiItem*> m_items;
+	std::vector<GuiItem*> m_childs;
 
 	GuiItem(int x, int y, int width, int height);
 	void addChild(GuiItem* item);
 
 	void draw();
-	void update();
-	void remove();
 	
+	void remove();
+
+	int getLocalX();
+	int getLocalY();
+	
+	virtual void update();
 	virtual void activated();
 	virtual void drawNormal(IRender2d* r);
 	virtual void drawHovered(IRender2d* r);

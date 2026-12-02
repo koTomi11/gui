@@ -16,7 +16,7 @@ GuiItem::GuiItem(int x, int y, int width, int height)
 void GuiItem::addChild(GuiItem* item)
 {
 	item->m_parents = this;
-	m_items.push_back(item);
+	m_childs.push_back(item);
 }
 
 
@@ -49,6 +49,7 @@ void GuiItem::update()
 	
 	if (m_mouseOn)
 	{
+		
 		if (GuiContext::WINDOW->isMouseLeftClick())
 		{
 			
@@ -72,6 +73,16 @@ void GuiItem::update()
 		m_state = ItemState_NORMAL;
 	}
 
+}
+
+int GuiItem::getLocalX()
+{
+	return 0;
+}
+
+int GuiItem::getLocalY()
+{
+	return 0;
 }
 
 void GuiItem::activated()
