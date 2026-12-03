@@ -7,6 +7,9 @@ class GuiButton : public GuiItem
 
 public:
 
+	std::string m_cmd;
+	std::string m_title;
+
 	GuiButton(std::string title, int x, int y, int width, int height);
 
 	void activated() override;

@@ -19,6 +19,7 @@ public:
 	ItemState m_state;
 	int m_x, m_y, m_width, m_height;
 	int m_globalX, m_globalY;
+	int m_moveX, m_moveY;
 	GuiItem* m_parents;
 
 
@@ -33,9 +34,10 @@ public:
 	
 	void remove();
 
-	int getLocalX();
-	int getLocalY();
-	
+	int getGlobalX();
+	int getGlobalY();
+
+	virtual void move();
 	virtual void update();
 	virtual void activated();
 	virtual void drawNormal(IRender2d* r);

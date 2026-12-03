@@ -28,6 +28,7 @@ public:
 	void update() override;
 
 	void activated() override;
+	void move() override;
 
 	void drawNormal(IRender2d* r) override;
 

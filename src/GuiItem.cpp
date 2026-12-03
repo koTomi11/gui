@@ -8,9 +8,8 @@ GuiItem::GuiItem(int x, int y, int width, int height)
 {
 	m_x = x; m_y = y; m_width = width; m_height = height;
 	m_state = ItemState_NORMAL;
-
-	m_globalX = m_x;
-	m_globalY = m_y;
+	m_parents = nullptr;
+	m_moveX = 0; m_moveY = 0;
 }
 
 void GuiItem::addChild(GuiItem* item)
@@ -22,6 +21,15 @@ void GuiItem::addChild(GuiItem* item)
 
 void GuiItem::draw()
 {
+	if (m_parents != nullptr)
+	{
+		GuiContext::getRender()->setPos(m_parents->getGlobalX(), m_parents->getGlobalY());
+	}
+	else
+	{
+		GuiContext::getRender()->setPos(0, 0);
+	}
+	
 	switch(m_state)
 	{
 
@@ -30,11 +38,20 @@ void GuiItem::draw()
 		case ItemState_PRESSED: drawPressed(GuiContext::getRender()); break;
 
 	}
+	
+	
+	for (GuiItem* item : m_childs)
+	{
+		item->draw();
+	}
 }
 
 void GuiItem::update()
 {
 	IWindow* w = GuiContext::WINDOW;
+
+	m_globalX = getGlobalX();
+	m_globalY = getGlobalY();
 	
 	if (w->getMouseX() > m_globalX && w->getMouseY() > m_globalY &&
 		w->getMouseX() < m_globalX + m_width && w->getMouseY() < m_globalY + m_height)
@@ -46,13 +63,10 @@ void GuiItem::update()
 		m_mouseOn = false;
 	}
 
-	
 	if (m_mouseOn)
 	{
-		
 		if (GuiContext::WINDOW->isMouseLeftClick())
 		{
-			
 			if (m_state == ItemState_HOVERED || m_state == ItemState_PRESSED)
 			{
 				m_state = ItemState_PRESSED;
@@ -60,7 +74,6 @@ void GuiItem::update()
 		}
 		else
 		{
-			
 			if (m_state == ItemState_PRESSED)
 			{
 				activated();
@@ -73,16 +86,36 @@ void GuiItem::update()
 		m_state = ItemState_NORMAL;
 	}
 
+	for (GuiItem* item : m_childs)
+	{
+		item->update();
+		item->move();
+	}
+
 }
 
-int GuiItem::getLocalX()
+void GuiItem::move() 
 {
-	return 0;
+	m_x += m_moveX;
+	m_y += m_moveY;
+
+	m_moveX = 0; m_moveY = 0;
 }
 
-int GuiItem::getLocalY()
+int GuiItem::getGlobalX()
 {
-	return 0;
+	if (m_parents == nullptr)
+		return m_x;
+
+	return m_parents->getGlobalX() + m_x;
+}
+
+int GuiItem::getGlobalY()
+{
+	if (m_parents == nullptr)
+		return m_y;
+
+	return m_parents->getGlobalY() + m_y;
 }
 
 void GuiItem::activated()
