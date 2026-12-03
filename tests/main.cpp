@@ -8,18 +8,35 @@
 #include <GuiPanel.h>
 #include <GuiButton.h>
 #include <ICommandLine.h>
-
+#include <unordered_map>
 
 class Cmd : public ICommandLine
 {
 
 public:
 
-	int run(std::string cmd) override
+	std::unordered_map<std::string, CommandFunc> cmds;
+
+	int execute(std::string cmd) override
 	{
+
+		std::vector<std::string> args;
 		std::cout << cmd << std::endl;
+		auto it = cmds.find(cmd);
+		if (it != cmds.end()) {
+			// 4. Meghívjuk a regisztrált lambda függvényt, és átadjuk neki az argumentumokat!
+			it->second(args);
+		}
+		else {
+			
+		}
 
 		return 0;
+	}
+
+	void registerCommand(const std::string& name, CommandFunc func)
+	{
+		cmds[name] = func;
 	}
 
 };
@@ -36,49 +53,31 @@ int main() {
 	GuiContext::WINDOW = &w;
 	GuiContext::CMD_LINE = new Cmd();
 
-	GuiPanel p(0,0,800,600);
-	GuiPanel p2(100, 100, 400, 400);
-	GuiPanel p3(20, 10, 100, 100);
-	GuiPanel p4(300, 100, 50, 50);
-	GuiPanel p5(100, 300, 50, 50);
 
+	GuiContext::CMD_LINE->registerCommand("baszameg", [&](const CommandArgs& args) {
+		
+		std::cout << "baszameg" << std::endl;
 
-	GuiButton b("fasza",70,60,10,10);
-	b.m_cmd = "bazdmeg";
+	});
+
+	GuiContext::CMD_LINE->registerCommand("bazdmeg", [&](const CommandArgs& args) {
+
+		std::cout << "baszameg3" << std::endl;
+
+	});
 	
+	GuiContext::init();
+
 	
-	int wX = 100, wY = 100;
-	int wX2, wY2;
-
-
-	p.addChild(&p2);
-	p2.addChild(&p3);
-	p3.addChild(&b);
-
-	p.addChild(&p5);
-	p2.addChild(&p4);
 
 	while (!w.isClose()) {
 
 		w.poolEvent();
 		
 		
-		p.update();
-
-		if (p.m_movable->m_state == ItemState_PRESSED)
-		{
-			
-			glfwGetWindowPos(w.m_window, &wX2, &wY2);
-			wX = wX2 + p.m_moveX;
-			wY = wY2 + p.m_moveY;
-			w.setWindowPos(wX, wY);
-
-		
-		}
+		GuiContext::update();
 	
-		GuiContext::getRender()->setPos(0, 0);
-		p.draw();
-
+	
 		
 		r.endFrame();
 

@@ -21,7 +21,7 @@ public:
 	int m_globalX, m_globalY;
 	int m_moveX, m_moveY;
 	GuiItem* m_parents;
-
+	std::string m_name;
 
 
 	bool m_visible;

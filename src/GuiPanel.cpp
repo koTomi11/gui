@@ -18,6 +18,8 @@ GuiPanel::GuiPanel(int x, int y, int width, int height) : GuiItem(x, y, width, h
 	}
 	
 	GuiButton* close = new GuiButton("X", width - 30, 5, 20, 20);
+	close->m_cmd.append("close "); close->m_cmd.append(m_name);
+
 	addChild(close);
 }
 

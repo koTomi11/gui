@@ -18,7 +18,8 @@ public:
 
 	static IRender2d* getRender();
 
-
+	static void init();
 	static void update();
 
+	static GuiItem* getByName(std::string name);
 };

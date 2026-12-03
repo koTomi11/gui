@@ -8,7 +8,7 @@ GuiButton::GuiButton(std::string title, int x, int y, int width, int height) : G
 
 void GuiButton::activated()
 {
-	GuiContext::CMD_LINE->run(m_cmd);
+	GuiContext::CMD_LINE->execute(m_cmd);
 }
 
 void GuiButton::drawNormal(IRender2d* r)

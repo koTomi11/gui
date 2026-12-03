@@ -19,8 +19,8 @@ public:
 
 	GuiMovable* m_movable;
 	std::string m_titleStr;
-	uint8_t m_flags;
-	uint8_t m_r, m_g, m_b;
+	unsigned char m_flags;
+	unsigned char m_r, m_g, m_b;
 	GuiItem* m_title;
 
 	GuiPanel(int x, int y, int width, int height);
